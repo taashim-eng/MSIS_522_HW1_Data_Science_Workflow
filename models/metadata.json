@@ -1,0 +1,100 @@
+{
+  "feature_names": [
+    "company",
+    "region",
+    "state",
+    "year",
+    "cooling_type",
+    "it_capacity_mw",
+    "pue",
+    "total_power_mw",
+    "annual_energy_mwh",
+    "county_municipal_water_mgd",
+    "avg_temperature_f",
+    "avg_humidity_pct",
+    "annual_precipitation_in",
+    "drought_index_spei",
+    "renewable_energy_pct",
+    "cooling_energy_mwh",
+    "water_per_mw_capacity"
+  ],
+  "cat_cols": [
+    "company",
+    "region",
+    "state",
+    "cooling_type"
+  ],
+  "target_col": "high_water_risk",
+  "drop_cols": [
+    "facility_id",
+    "latitude",
+    "longitude",
+    "annual_water_consumption_ml",
+    "wue_l_per_kwh",
+    "facility_pct_county_water"
+  ],
+  "best_model_name": "XGBoost",
+  "model_results": [
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.8705882352941177,
+      "Precision": 0.7941176470588235,
+      "Recall": 0.8709677419354839,
+      "F1 Score": 0.8307692307692308,
+      "AUC-ROC": 0.9605734767025089,
+      "CV F1": 0.9143641082684464,
+      "Best Params": "{'C': 10, 'max_iter': 5000, 'penalty': 'l2', 'solver': 'saga'}"
+    },
+    {
+      "Model": "Decision Tree",
+      "Accuracy": 0.8470588235294118,
+      "Precision": 0.78125,
+      "Recall": 0.8064516129032258,
+      "F1 Score": 0.7936507936507936,
+      "AUC-ROC": 0.8342293906810035,
+      "CV F1": 0.8138045862183793,
+      "Best Params": "{'max_depth': 7, 'min_samples_leaf': 5, 'min_samples_split': 2}"
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.8823529411764706,
+      "Precision": 0.8620689655172413,
+      "Recall": 0.8064516129032258,
+      "F1 Score": 0.8333333333333334,
+      "AUC-ROC": 0.95221027479092,
+      "CV F1": 0.8705812807881774,
+      "Best Params": "{'max_depth': 5, 'min_samples_leaf': 2, 'n_estimators': 50}"
+    },
+    {
+      "Model": "XGBoost",
+      "Accuracy": 0.9294117647058824,
+      "Precision": 0.9032258064516129,
+      "Recall": 0.9032258064516129,
+      "F1 Score": 0.9032258064516129,
+      "AUC-ROC": 0.9623655913978495,
+      "CV F1": 0.8778745614785659,
+      "Best Params": "{'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 100, 'subsample': 1.0}"
+    },
+    {
+      "Model": "MLP (Neural Network)",
+      "Accuracy": 0.8470588235294118,
+      "Precision": 0.8214285714285714,
+      "Recall": 0.7419354838709677,
+      "F1 Score": 0.7796610169491526,
+      "AUC-ROC": 0.9277180406212664,
+      "CV F1": 0.9244692809765113,
+      "Best Params": "{'hidden_units': (128, 64, 32), 'dropout_rate': 0.2, 'learning_rate': 0.001}"
+    }
+  ],
+  "best_mlp_config": {
+    "hidden_units": [
+      128,
+      64,
+      32
+    ],
+    "dropout_rate": 0.2,
+    "learning_rate": 0.001
+  },
+  "n_train": 197,
+  "n_test": 85
+}
